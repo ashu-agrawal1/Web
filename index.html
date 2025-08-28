@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Download ZIP on Click</title>
+  <style>
+    button { padding: .6rem 1rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+  <button id="downloadBtn">Download ZIP</button>
+
+  <script>
+    // Replace with your actual ZIP URL
+    const ZIP_URL = "file.zip";
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = ZIP_URL;
+      // Optional: suggest a filename (browser may override if server sends Content-Disposition)
+      a.download = "my-archive.zip";
+      // If you want to open in a new tab instead of direct download, use: a.target = "_blank";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  </script>
+</body>
+</html>
